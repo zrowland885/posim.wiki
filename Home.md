@@ -59,6 +59,8 @@ results = sim.run_sim(char1)
 # Plot results
 simulate.Plot().plot_combined(results)
 ```
+![Image of combined plot with simulated positioning data from the example above.](https://github.com/zrowland885/posim/blob/main/examples/img/img1.png)
+
 
 ***
 # API
