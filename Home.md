@@ -1,19 +1,42 @@
-# Introduction
+# posim
+
+A library for generating simulated positioning data for testing GNSS applications.
+
+## Introduction
 
 Posim (short for Positioning Simulator) was created as a tool that can easily generate simualted GNSS data in any desired path, using real coordinate systems facilitated by [geographiclib](https://geographiclib.sourceforge.io/html/python/). It should however be trivial to modify the code to use a different geodesic routine library to calculate the coordinates.
 
-# API
+## Installation
 
-## posim
+You can install the library via PyPI (https://pypi.org/project/posim/) using:
 
-## posim.simulate
+`pip install posim`
 
-## posim.paths
+Posim depends on the following external packages:
 
-## posim.noise
+- ``numpy``
+- ``geographiclib``
+- ``matplotlib``
 
-## posim.velocities
+However, matplotlib is only used for plotting and can therefore be considered optional.
 
-## posim.convert
+## Examples
 
-## posim.utils
+...
+
+
+## API
+
+### ## posim
+
+### ## posim.simulate
+
+### ## posim.paths
+
+### ## posim.noise
+
+### ## posim.velocities
+
+### ## posim.convert
+
+### ## posim.utils
