@@ -1,6 +1,4 @@
-# posim
-
-A library for generating simulated positioning data for testing GNSS applications.
+# Wiki
 
 ## Introduction
 
@@ -29,7 +27,36 @@ However, matplotlib is only used for plotting and can therefore be considered op
 
 ### posim
 
+Currently empty.
+
 ### posim.simulate
+
+Defines the ``Simulation``, ``Character`` and ``Plot`` classes.
+
+#### Simulation
+
+Attributes
+geo : geographiclib.geodesic.Geodesic
+Ellipsoid used to calculaate the new coordinates at each timestep.
+start_time : datetime.datetime / float / int
+Start time of the simulated data.
+end_time : datetime.datetime / float / int
+End time of the simulated data.
+timestep : float
+Time increment in seconds of the readings.
+        
+    Methods
+    -------
+    
+    __init__():
+        Constructs all the attributes for the Simulation object.
+    
+    run_sim(char):
+        Runs a simulation instance.
+    
+    run_threaded(chars):
+        Runs simulation instances in seperate threads for multiple Characters.
+
 
 ### posim.paths
 
