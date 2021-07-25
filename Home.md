@@ -36,14 +36,14 @@ Defines the ``Simulation``, ``Character`` and ``Plot`` classes.
 #### Simulation
 
 ##### Attributes
-> geo : geographiclib.geodesic.Geodesic
->> Ellipsoid used to calculaate the new coordinates at each timestep.
-> start_time : datetime.datetime / float / int
->> Start time of the simulated data.
-> end_time : datetime.datetime / float / int
->> End time of the simulated data.
-> timestep : float
->> Time increment in seconds of the readings.
+*  geo : geographiclib.geodesic.Geodesic
+** Ellipsoid used to calculaate the new coordinates at each timestep.
+* start_time : datetime.datetime / float / int
+** Start time of the simulated data.
+* end_time : datetime.datetime / float / int
+** End time of the simulated data.
+* timestep : float
+** Time increment in seconds of the readings.
         
     Methods
     -------
