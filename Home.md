@@ -24,9 +24,41 @@ However, matplotlib is only used for plotting and can therefore be considered op
 ***
 # Examples
 
-...
+The following generates simulated data for a single character with the following:
+* Straight-line path at 60deg azimuth
+* Random noise applied to the movement data
+* 10 minutes of data from 00:00 - 00:10 on 1st January 2021
 
+Note that as the ``velocity_func`` Character and ``timestep`` Simulation attributes are not set they will default to 1 m/s and 1 s respectively. This means 'char1' will travel 1 m for each of the 1 s increments, leading to 600 rows of data in the ``results`` dictionary.
 
+```
+from posim import simulate, paths, noise
+from datetime import datetime
+
+# Create Character instance "char", set path functions to linear with noise
+char1 = simulate.Character()
+char1.name = 'char1'
+char1.lat_func = paths.linear
+char1.lat_func_params = {'ordinate': 'lat', 'aziDeg': 60}
+char1.lon_func = paths.linear
+char1.lon_func_params = {'ordinate': 'lon', 'aziDeg': 60}
+char1.lat_noise = noise.random
+char1.lon_noise = noise.random
+char1_noise_params = {'min': -1., 'max': 3.} # Note that the noise multiplier is centred around 1, so this is a +/- 2 modifier in both directions.
+char1.lat_noise_params = char1_noise_params
+char1.lon_noise_params = char1_noise_params
+
+# Create simulation instance
+sim = simulate.Simulation()
+sim.start_time = datetime.strptime('01/01/21 00:00:00', '%d/%m/%y %H:%M:%S')
+sim.end_time = datetime.strptime('01/01/21 00:10:00', '%d/%m/%y %H:%M:%S')
+
+# Run threaded
+results = sim.run_sim(char1)
+
+# Plot results
+simulate.Plot().plot_combined(results)
+```
 
 ***
 # API
