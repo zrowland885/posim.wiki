@@ -142,63 +142,11 @@ Defines useful path functions that can be assigned to ``simulate.Character`` att
 
 * **ellipse_perimeter(maj_ax, min_ax):** Returns an estimate for the perimeter of an ellipse of semi-major axis maj_ax and semi-minor axis min_ax
 
+* **ellipse_rotate_maj(d, params):** params['x0'] params['y0'] params['aziDeg'], params['maj_ax'], params['min_ax']
+* **ellipse_rotate_min(d, params):** params['x0'] params['y0'] params['aziDeg'], params['maj_ax'], params['min_ax']
+* **custom_1(d, _):** Example of a custom path.
+* **custom_2(d, _):** Example of a custom path.
 
-
-def ellipse_rotate_maj(d, params):
-    """ Axis of rotated ellipse aligned with semi-major axis prior to
-    rotation """
-    import math
-    
-    x0 = params['x0']
-    y0 = params['y0']
-    
-    aziDeg = -params['aziDeg']
-    aziRad = aziDeg*math.pi/180
-    
-    ellipse_params = {'maj_ax': params['maj_ax'], 'min_ax': params['min_ax']}
-    
-    x = ellipse_min(d, ellipse_params)
-    y = ellipse_maj(d, ellipse_params)
-    
-    return math.sin(aziRad)*(x - x0) + math.cos(aziRad)*(y - y0) + x0
-
-def ellipse_rotate_min(d, params):
-    """ Axis of rotated ellipse aligned with semi-minor axis prior to
-    rotation """
-    import math
-    
-    x0 = params['x0']
-    y0 = params['y0']
-    
-    aziDeg = -params['aziDeg']
-    aziRad = aziDeg*math.pi/180
-    
-    ellipse_params = {'maj_ax': params['maj_ax'], 'min_ax': params['min_ax']}
-    
-    x = ellipse_min(d, ellipse_params)
-    y = ellipse_maj(d, ellipse_params)
-    
-    return math.cos(aziRad)*(x - x0) - math.sin(aziRad)*(y - y0) + x0
-
-
-# CUSTOM PATHS
-def custom_1(d, _):
-    """ Example of custom step path """
-    if d < 10:
-        return d
-    elif d >= 10 and d < 20:
-        return d
-    elif d >= 20:
-        return -d
-
-def custom_2(d, _):
-    """ Example of custom step path """
-    if d < 10:
-        return d**4
-    elif d >= 10 and d < 20:
-        return d
-    elif d >= 20:
-        return d
     
 
 
