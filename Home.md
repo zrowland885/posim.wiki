@@ -119,136 +119,30 @@ Methods:
 
 ### posim.paths
 
-Defines useful path functions that can be assigned to ``simulate.Character`` attributes ``lat_func`` and ``lon_func`` 
+Defines useful path functions that can be assigned to ``simulate.Character`` attributes ``lat_func`` and ``lon_func``. Most functions have a ``params`` dict argument.
 
 * **stationary:** A stationary path.
-* **power(d, params):** Character moves in a power
+* **power(d, params):** A power path: params['power'] sets the power.
+* **random(d, params):** A random path: params['min'] and params['max'] set the bounds of the randomisation.
+* **linear_lon(d, params):** A linear path for the lon_func function: params['aziDeg'] sets the azimuth angle of the path.
+* **linear_lat(d, params):** A linear path for the lat_func function: params['aziDeg'] sets the azimuth angle of the path.
+* **linear(d, params):** A wrapper for the linear_lon and linear_lat functions: params['ordinate'] sets if the function is for lon_func or lat_func, params['aziDeg'] sets the azimuth angle of the path.
+* **meandering(d, params):** A path that changes direction in increments based on defined input lists of distance increments and azimuth angles. Moves in linear increments: params['ordinate'] sets if the function is for lon_func or lat_func, params['splits'] is the input list of increments (i.e. when to change direction), params['aziDegs'] is the input list of azimuths (i.e. which direction to change to at each split increment).
+* **meandering_lon(d, params):** A meandering path for the lon_func function. Uses the same params as meandering except for params['ordinate'] which is set.
+* **meandering_lat(d, params):** A meandering path for the lat_func function. Uses the same params as meandering except for params['ordinate'] which is set.
+* **sine(d, _):** A sinusoidal path.
+* **cosine(d, _):** A cosinusoidal path.
+* **tan(d, _):** A tangential path (note: uses the tan function to set the direction rather than creating a path that is tangential to anything).
+* **circle_sin(d, params):** params['radius']
+* **circle_cos(d, params):** params['radius']
+* **ellipse_maj(d, params):** params['maj_ax'], params['min_ax']
+* **ellipse_min(d, params):** params['maj_ax'], params['min_ax']
+* **ellipse_rotate_maj(d, params):**
+* **ellipse_rotate_min(d, params):**
 
-def random(d, params):
-    """ Random path """
-    import random
-    import math
-    if params == None:
-        b_min = 0.
-        b_max = 2*math.pi
-    else:
-        b_min = params['min']
-        b_max = params['max']
-    d_noise = random.uniform(b_min, b_max)
-    return d_noise
-
-
-# LINEAR PATH
-def linear_lon(d, params):
-    import math
-    if params == None:
-        aziDeg = 45
-    else:
-        aziDeg = params['aziDeg']
-    return d*math.sin(aziDeg*math.pi/180)
-
-def linear_lat(d, params):
-    import math
-    if params == None:
-        aziDeg = 45
-    else:
-        aziDeg = params['aziDeg']
-    return d*math.cos(aziDeg*math.pi/180)
-
-def linear(d, params):
-    """ Linear wrapper """
-    if params['ordinate'] == 'lat':
-        func = linear_lat
-    elif params['ordinate'] == 'lon':
-        func = linear_lon
-    return func(d, params)
-
-def meandering(d, params):
-    """ A path that changes direction in increments based on defined input
-    lists of distance increments and azimuth angles. Moves linearly."""
-    
-    splits = params['splits']
-    linear_params = {'aziDeg': 45}
-    
-    for i in range(0, len(splits)-1):
-        
-        if d >= splits[i] and d < splits[i+1]:
-            linear_params['aziDeg'] = params['aziDegs'][i]
-            
-    if params['ordinate'] == 'lat':
-        func = linear_lat
-    elif params['ordinate'] == 'lon':
-        func = linear_lon
-    
-    return func(d, linear_params)
-
-def meandering_lat(d, params):
-    params['ordinate'] = 'lat'
-    return meandering(d, params)
-
-def meandering_lon(d, params):
-    params['ordinate'] = 'lon'
-    return meandering(d, params)
+* **ellipse_perimeter(maj_ax, min_ax):** Returns an estimate for the perimeter of an ellipse of semi-major axis maj_ax and semi-minor axis min_ax
 
 
-# TRIGONOMETRIC PATHS
-def sine(d, _):
-    import math
-    return math.sin(d)
-
-def cosine(d, _):
-    import math
-    return math.sin(d)
-
-def tan(d, _):
-    import math
-    return math.tan(d)
-
-
-# CIRCULAR PATH
-def circle_sin(d, params):
-    """ Sin axis of circle """
-    import math
-    r = params['radius']
-    theta = d/r
-    return r*math.sin(theta)
-
-def circle_cos(d, params):
-    """ Cos axis of circle """
-    import math
-    r = params['radius']
-    theta = d/r
-    return r*math.cos(theta)
-
-
-# ELLIPTICAL PATH
-def ellipse_perimeter(maj_ax, min_ax):
-    """ Returns an estimate for the perimeter of an ellipse of semi-major axis
-    maj_ax and semi-minor axis min_ax"""
-    # https://www.universoformulas.com/matematicas/geometria/perimetro-elipse/
-    import math
-    H = ((maj_ax - min_ax)/(maj_ax + min_ax))**2
-    return math.pi*(maj_ax + min_ax)*(1 + 3*H/(10 + (4 - 3*H)**.5))
-    
-def ellipse_maj(d, params):
-    """ Axis of ellipse aligned with semi-major axis """
-    # https://www.mathopenref.com/coordparamellipse.html
-    import math
-    maj_ax = params['maj_ax']
-    min_ax = params['min_ax']
-    circ = ellipse_perimeter(maj_ax, min_ax)
-    theta = 2*math.pi*d/circ
-    return maj_ax*math.sin(theta)
-
-def ellipse_min(d, params):
-    """ Axis of ellipse aligned with semi-minor axis """
-    # https://www.mathopenref.com/coordparamellipse.html
-    import math
-    maj_ax = params['maj_ax']
-    min_ax = params['min_ax']
-    circ = ellipse_perimeter(maj_ax, min_ax)
-    theta = 2*math.pi*d/circ
-    return min_ax*math.cos(theta)
 
 def ellipse_rotate_maj(d, params):
     """ Axis of rotated ellipse aligned with semi-major axis prior to
