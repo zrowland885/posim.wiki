@@ -27,16 +27,16 @@ However, matplotlib is only used for plotting and can therefore be considered op
 
 ## API
 
-### ## posim
+### posim
 
-### ## posim.simulate
+### posim.simulate
 
-### ## posim.paths
+### posim.paths
 
-### ## posim.noise
+### posim.noise
 
-### ## posim.velocities
+### posim.velocities
 
-### ## posim.convert
+### posim.convert
 
-### ## posim.utils
+### posim.utils
