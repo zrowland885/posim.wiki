@@ -41,17 +41,10 @@ Attributes:
 * **end_time (datetime.datetime / float / int):** End time of the simulated data.
 * **timestep (float):** Time increment in seconds of the readings.
         
-    Methods
-    -------
-    
-    __init__():
-        Constructs all the attributes for the Simulation object.
-    
-    run_sim(char):
-        Runs a simulation instance.
-    
-    run_threaded(chars):
-        Runs simulation instances in seperate threads for multiple Characters.
+Methods:
+* **__init__():** Constructs all the attributes for the Simulation object.
+* **run_sim(char):** Runs a simulation instance.
+* **run_threaded(chars):** Runs simulation instances in seperate threads for multiple Characters.
 
 
 ### posim.paths
