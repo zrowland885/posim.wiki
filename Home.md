@@ -70,14 +70,18 @@ Attributes:
 * **lat_noise_params (dict):** Parameter dictionary for latitude noise function.
 * **lon_noise_params (dict):** Parameter dictionary for longitude noise function.
     
-    Methods
-    -------
-    
-    __init__():
-        Constructs all the attributes for the Simulation object.
-    
-    """
+Methods:
+* **__init__():** Constructs all the attributes for the Simulation object.
 
+#### ``Plot``
+
+Attributes:
+* Pass.
+
+Methods:
+* **__init__():** Pass.
+* **plot_coordinates_combined(results):** Plots latitude against longitude, latitude against time and longitude against time as separate axes in the same figure.
+* **plot_coordinates(results):** Plots latitude against longitude.
 
 ### posim.paths
 
